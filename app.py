@@ -58,9 +58,15 @@ if uploaded_file:
 
         if linkedin_jobs:
             for job in linkedin_jobs:
-                st.markdown(f"**{job.get('title')}** at *{job.get('companyName')}*")
-                st.markdown(f"- 📍 {job.get('location')}")
-                st.markdown(f"- 🔗 [View Job]({job.get('link')})")
+                title = job.get('title') or job.get('jobTitle') or 'N/A'
+                company = job.get('companyName') or job.get('company') or 'N/A'
+                location = job.get('location') or job.get('jobLocation') or 'N/A'
+                link = job.get('link') or job.get('url') or job.get('jobUrl') or job.get('applyUrl') or ''
+                
+                st.markdown(f"**{title}** at *{company}*")
+                st.markdown(f"- 📍 {location}")
+                if link:
+                    st.markdown(f"- 🔗 [View Job]({link})")
                 st.markdown("---")
         else:
             st.warning("No LinkedIn jobs found.")
@@ -70,9 +76,15 @@ if uploaded_file:
 
         if naukri_jobs:
             for job in naukri_jobs:
-                st.markdown(f"**{job.get('title')}** at *{job.get('companyName')}*")
-                st.markdown(f"- 📍 {job.get('location')}")
-                st.markdown(f"- 🔗 [View Job]({job.get('url')})")
+                title = job.get('title') or job.get('jobTitle') or 'N/A'
+                company = job.get('companyName') or job.get('company') or 'N/A'
+                location = job.get('location') or job.get('jobLocation') or 'N/A'
+                link = job.get('url') or job.get('link') or job.get('jobUrl') or job.get('applyUrl') or ''
+                
+                st.markdown(f"**{title}** at *{company}*")
+                st.markdown(f"- 📍 {location}")
+                if link:
+                    st.markdown(f"- 🔗 [View Job]({link})")
                 st.markdown("---")
         else:
             st.warning("No Naukri jobs found.")
