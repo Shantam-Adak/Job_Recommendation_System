@@ -1,0 +1,10 @@
+{
+  "include": ["."],
+  "extraPaths": [
+    "/home/runner/workspace/.pythonlibs/lib/python3.12/site-packages"
+  ],
+  "venvPath": "/home/runner/workspace",
+  "venv": ".pythonlibs",
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Linux"
+}

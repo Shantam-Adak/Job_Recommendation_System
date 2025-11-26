@@ -4,3 +4,4 @@ pymupdf
 python-dotenv
 apify-client
 google-generativeai
+apify-client
