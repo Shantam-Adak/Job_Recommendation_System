@@ -84,7 +84,10 @@ if uploaded_file:
                 st.markdown(f"**{title}** at *{company}*")
                 st.markdown(f"- 📍 {location}")
                 if link:
-                    st.markdown(f"- 🔗 [View Job]({link})")
+                    # Ensure link is a valid URL
+                    if not link.startswith(('http://', 'https://')):
+                        link = 'https://www.naukri.com' + link if link.startswith('/') else 'https://www.naukri.com/' + link
+                    st.markdown(f"- 🔗 [View Job on Naukri]({link})")
                 st.markdown("---")
         else:
             st.warning("No Naukri jobs found.")
