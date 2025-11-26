@@ -29,23 +29,22 @@ def extract_text_from_pdf(uploaded_file) -> str:
 
 
 
-def ask_gemini(prompt, max_tokens=500):
+def ask_gemini(prompt: str, max_tokens: int = 1000) -> str:
     """
-    Sends a prompt to the Gemini 2.5 Pro API and returns the response.
+    Sends a prompt to the Gemini API and returns the response.
     Args:
         prompt (str): The prompt to send to Gemini.
         max_tokens (int): The maximum number of tokens in the response.
     Returns:
         str: The response from Gemini.
     """
-    model = genai.GenerativeModel('gemini-2.5-pro')
+    model = genai.GenerativeModel('gemini-2.0-flash')
     response = model.generate_content(prompt, generation_config={"max_output_tokens": max_tokens})
     try:
         if hasattr(response, "text") and response.text:
             return response.text.strip()
     except Exception as e:
         print("Error accessing response.text:", e)
-    # Print the full response and finish reason for debugging
     print("Gemini response (no text):", response)
     if hasattr(response, "candidates") and response.candidates:
         for candidate in response.candidates:
