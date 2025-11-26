@@ -79,18 +79,19 @@ if uploaded_file:
                 title = job.get('title') or job.get('jobTitle') or 'N/A'
                 company = job.get('companyName') or job.get('company') or 'N/A'
                 location = job.get('location') or job.get('jobLocation') or 'N/A'
-                link = job.get('url') or job.get('link') or job.get('jobUrl') or job.get('applyUrl') or job.get('jobLink') or job.get('redirectUrl') or ''
+                
+                # Check all possible URL field names used by Apify Naukri scraper
+                link = (job.get('url') or job.get('link') or job.get('jobUrl') or 
+                       job.get('applyUrl') or job.get('jobLink') or job.get('redirectUrl') or 
+                       job.get('actionUrl') or job.get('jobDetailsUrl') or '')
                 
                 st.markdown(f"**{title}** at *{company}*")
                 st.markdown(f"- 📍 {location}")
                 if link:
-                    # Ensure link is a valid URL
+                    # Ensure link is a valid URL - construct if needed
                     if not link.startswith(('http://', 'https://')):
                         link = 'https://www.naukri.com' + link if link.startswith('/') else 'https://www.naukri.com/' + link
                     st.markdown(f"- 🔗 [View Job on Naukri]({link})")
-                else:
-                    # Debug: show available keys if no link found
-                    st.markdown(f"- ⚠️ Job URL not available (Available fields: {', '.join(job.keys())})")
                 st.markdown("---")
         else:
             st.warning("No Naukri jobs found.")
