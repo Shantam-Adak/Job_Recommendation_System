@@ -41,11 +41,4 @@ def fetch_naukri_jobs(search_query: str, location: str = "india", rows: int = 60
     if run is None:
         return []
     jobs = list(apify_client.dataset(run["defaultDatasetId"]).iterate_items())
-    
-    # Add debugging for first job structure
-    if jobs and len(jobs) > 0:
-        import sys
-        print(f"DEBUG - First Naukri job keys: {jobs[0].keys()}", file=sys.stderr)
-        print(f"DEBUG - First Naukri job: {jobs[0]}", file=sys.stderr)
-    
     return jobs

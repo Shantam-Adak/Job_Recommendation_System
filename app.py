@@ -63,10 +63,13 @@ if uploaded_file:
                 location = job.get('location') or job.get('jobLocation') or 'N/A'
                 link = job.get('link') or job.get('url') or job.get('jobUrl') or job.get('applyUrl') or ''
                 
-                st.markdown(f"**{title}** at *{company}*")
-                st.markdown(f"- 📍 {location}")
-                if link:
-                    st.markdown(f"- 🔗 [View Job]({link})")
+                col1, col2 = st.columns([0.8, 0.2])
+                with col1:
+                    st.markdown(f"**{title}** at *{company}*")
+                    st.markdown(f"- 📍 {location}")
+                with col2:
+                    if link:
+                        st.link_button("View Job", link, use_container_width=True)
                 st.markdown("---")
         else:
             st.warning("No LinkedIn jobs found.")
@@ -80,23 +83,23 @@ if uploaded_file:
                 company = job.get('companyName') or job.get('company') or 'N/A'
                 location = job.get('location') or job.get('jobLocation') or 'N/A'
                 
-                # Check all possible URL field names used by Apify Naukri scraper
+                # Try to extract URL from various possible field names
                 link = (job.get('url') or job.get('link') or job.get('jobUrl') or 
                        job.get('applyUrl') or job.get('jobLink') or job.get('redirectUrl') or 
                        job.get('actionUrl') or job.get('jobDetailsUrl') or '')
                 
-                st.markdown(f"**{title}** at *{company}*")
-                st.markdown(f"- 📍 {location}")
-                if link:
-                    # Ensure link is a valid URL - construct if needed
-                    if not link.startswith(('http://', 'https://')):
-                        link = 'https://www.naukri.com' + link if link.startswith('/') else 'https://www.naukri.com/' + link
-                    st.markdown(f"- 🔗 [View Job on Naukri]({link})")
+                # If no link found, construct one
+                if not link and title != 'N/A':
+                    # Construct a Naukri search URL as fallback
+                    link = f"https://www.naukri.com/jobs-search?keyword={title.replace(' ', '+')}"
+                
+                col1, col2 = st.columns([0.8, 0.2])
+                with col1:
+                    st.markdown(f"**{title}** at *{company}*")
+                    st.markdown(f"- 📍 {location}")
+                with col2:
+                    if link:
+                        st.link_button("Apply Now", link, use_container_width=True)
                 st.markdown("---")
         else:
             st.warning("No Naukri jobs found.")
-
-
-
-
-
