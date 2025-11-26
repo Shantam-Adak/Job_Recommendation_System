@@ -9,7 +9,7 @@ load_dotenv()
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
 
-def extract_text_from_pdf(uploaded_file):
+def extract_text_from_pdf(uploaded_file) -> str:
     """
     Extracts text from a PDF file.
     
@@ -20,9 +20,11 @@ def extract_text_from_pdf(uploaded_file):
         str: The extracted text.
     """
     doc = fitz.open(stream=uploaded_file.read(), filetype="pdf")
-    text = ""
+    text: str = ""
     for page in doc:
-        text += page.get_text()
+        page_text = page.get_text()
+        if isinstance(page_text, str):
+            text += page_text
     return text
 
 
